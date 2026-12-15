@@ -8,7 +8,7 @@ export default function WishlistPage() {
   const { wishlist } = useCart();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
       <h1 className="font-display text-3xl font-bold text-forest">My Saved Wishlist</h1>
 
       {wishlist.length === 0 ? (

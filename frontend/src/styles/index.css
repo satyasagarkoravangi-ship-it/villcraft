@@ -9,17 +9,17 @@
 }
 
 .craft-pattern-bg {
-  background-color: #faf6ee;
-  background-image: radial-gradient(#c9973822 1px, transparent 1px),
-    radial-gradient(#c85a3218 1px, #faf6ee 1px);
+  background-color: #f8f7f4;
+  background-image: radial-gradient(#d4a03726 1px, transparent 1px),
+    radial-gradient(#1b3b4814 1px, #f8f7f4 1px);
   background-size: 28px 28px;
   background-position: 0 0, 14px 14px;
 }
 
 .admin-grid-bg {
-  background-color: #f4f6f9;
-  background-image: linear-gradient(to right, rgba(15, 39, 68, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 39, 68, 0.04) 1px, transparent 1px);
+  background-color: #f1f4f9;
+  background-image: linear-gradient(to right, rgba(22, 36, 62, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 36, 62, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

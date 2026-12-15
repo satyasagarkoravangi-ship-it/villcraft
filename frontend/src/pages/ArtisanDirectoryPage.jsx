@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BadgeCheck, MapPin, Search } from 'lucide-react';
-import api, { resolveMediaUrl } from '../services/api';
+import api from '../services/api';
+import { DEFAULT_ARTISAN_AVATAR, DEFAULT_CRAFT_IMAGE, getArtisanAvatar, getCategoryImage } from '../utils/craftMedia';
 
 export default function ArtisanDirectoryPage() {
   const [artisans, setArtisans] = useState([]);
@@ -29,7 +30,7 @@ export default function ArtisanDirectoryPage() {
   }, [search, category, district]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
       <div>
         <h1 className="font-display text-3xl font-bold text-forest">Rural Artisan Directory</h1>
         <p className="text-sm text-stone-600 mt-1">
@@ -75,12 +76,30 @@ export default function ArtisanDirectoryPage() {
           <Link
             key={art._id}
             to={`/artisans/${art._id}`}
-            className="bg-white rounded-2xl border border-beige p-5 hover:shadow-md transition space-y-3"
+            className="bg-white rounded-2xl border border-beige hover:shadow-md transition overflow-hidden"
           >
+            <div className="h-40 overflow-hidden bg-beige/50">
+              <img
+                src={getCategoryImage(art.craftInfo?.categoryName)}
+                alt={`${art.craftInfo?.categoryName || 'Traditional craft'} made by ${art.fullName}`}
+                loading="lazy"
+                onError={(e) => {
+                  if (e.currentTarget.src !== DEFAULT_CRAFT_IMAGE) e.currentTarget.src = DEFAULT_CRAFT_IMAGE;
+                }}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="p-5 space-y-3">
             <div className="flex items-center gap-3.5">
               <img
-                src={resolveMediaUrl(art.profilePhotoUrl || '/uploads/demo/artisan-avatar.svg')}
+                src={getArtisanAvatar(art)}
                 alt={art.fullName}
+                loading="lazy"
+                onError={(e) => {
+                  if (e.currentTarget.src !== DEFAULT_ARTISAN_AVATAR) {
+                    e.currentTarget.src = DEFAULT_ARTISAN_AVATAR;
+                  }
+                }}
                 className="w-16 h-16 rounded-full object-cover border-2 border-gold"
               />
               <div>
@@ -99,6 +118,7 @@ export default function ArtisanDirectoryPage() {
                 {art.address?.village}, {art.address?.mandal}, {art.address?.district}
               </span>
               <span className="font-semibold text-forest">{art.craftInfo?.yearsOfExperience} yrs exp</span>
+            </div>
             </div>
           </Link>
         ))}

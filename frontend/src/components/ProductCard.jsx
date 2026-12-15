@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, ShoppingCart, Star, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { resolveMediaUrl } from '../services/api';
+import { DEFAULT_CRAFT_IMAGE, getProductImage } from '../utils/craftMedia';
 import { formatCurrency } from '../utils/formatters';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -40,9 +40,15 @@ export default function ProductCard({ product, onNotify }) {
     >
       <Link to={`/products/${product._id}`} className="relative block aspect-[4/3] bg-beige/40 overflow-hidden">
         <img
-          src={resolveMediaUrl(product.images?.[0])}
+          src={getProductImage(product)}
           alt={product.name}
-          className="w-full h-full object-cover"
+          loading="lazy"
+          onError={(e) => {
+            if (e.currentTarget.src !== DEFAULT_CRAFT_IMAGE) {
+              e.currentTarget.src = DEFAULT_CRAFT_IMAGE;
+            }
+          }}
+          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
         />
         {product.isDemo && (
           <span className="absolute top-2.5 left-2.5 bg-white/90 text-stone-700 text-[10px] font-semibold px-2 py-0.5 rounded-full border border-stone-200">

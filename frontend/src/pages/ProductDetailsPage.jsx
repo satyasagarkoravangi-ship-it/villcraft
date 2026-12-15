@@ -10,10 +10,16 @@ import {
   Star,
   Truck,
 } from 'lucide-react';
-import api, { resolveMediaUrl } from '../services/api';
+import api from '../services/api';
 import { formatCurrency, formatDate } from '../utils/formatters';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import {
+  DEFAULT_ARTISAN_AVATAR,
+  DEFAULT_CRAFT_IMAGE,
+  getArtisanAvatar,
+  getProductImage,
+} from '../utils/craftMedia';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
@@ -36,7 +42,7 @@ export default function ProductDetailsPage() {
   }, [id]);
 
   if (!product) {
-    return <div className="max-w-6xl mx-auto p-10 text-center text-stone-500">Loading craft details...</div>;
+    return <div className="w-full p-10 text-center text-stone-500">Loading craft details...</div>;
   }
 
   const isWishlisted = wishlist.some((p) => (p._id || p) === product._id);
@@ -61,7 +67,7 @@ export default function ProductDetailsPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10 space-y-10">
       {message && (
         <div className="p-3 rounded-xl bg-forest text-white text-sm font-medium">{message}</div>
       )}
@@ -70,8 +76,13 @@ export default function ProductDetailsPage() {
         {/* Product Image */}
         <div className="lg:col-span-6 bg-white rounded-3xl border border-beige p-4">
           <img
-            src={resolveMediaUrl(product.images?.[0])}
+            src={getProductImage(product)}
             alt={product.name}
+            onError={(e) => {
+              if (e.currentTarget.src !== DEFAULT_CRAFT_IMAGE) {
+                e.currentTarget.src = DEFAULT_CRAFT_IMAGE;
+              }
+            }}
             className="w-full h-96 object-cover rounded-2xl bg-beige/40"
           />
         </div>
@@ -168,8 +179,17 @@ export default function ProductDetailsPage() {
           {product.artisan && (
             <Link
               to={`/artisans/${product.artisan._id}`}
-              className="block p-4 rounded-2xl bg-forest-50 border border-forest-100 hover:border-forest transition"
+              className="flex items-center gap-3 p-4 rounded-2xl bg-forest-50 border border-forest-100 hover:border-forest transition"
             >
+              <img
+                src={getArtisanAvatar(product.artisan)}
+                alt={product.artisan.fullName}
+                onError={(e) => {
+                  if (e.currentTarget.src !== DEFAULT_ARTISAN_AVATAR) e.currentTarget.src = DEFAULT_ARTISAN_AVATAR;
+                }}
+                className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm shrink-0"
+              />
+              <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-xs text-forest font-semibold uppercase">Crafted By Artisan</div>
@@ -185,6 +205,7 @@ export default function ProductDetailsPage() {
                   </div>
                 </div>
                 <span className="text-xs font-semibold text-terracotta">View Profile &rarr;</span>
+              </div>
               </div>
             </Link>
           )}

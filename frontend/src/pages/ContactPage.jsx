@@ -5,7 +5,7 @@ export default function ContactPage() {
   const [sent, setSent] = useState(false);
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid md:grid-cols-2 gap-8">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-12 grid md:grid-cols-2 gap-8">
       <div className="space-y-5">
         <h1 className="font-display text-3xl font-bold text-forest">Contact VillCraft</h1>
         <p className="text-sm text-stone-600 leading-relaxed">

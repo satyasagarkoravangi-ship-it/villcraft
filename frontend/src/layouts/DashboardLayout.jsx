@@ -236,11 +236,22 @@ export default function DashboardLayout() {
               <Menu className="w-5 h-5" />
             </button>
             <div>
-              <h1 className="font-display font-bold text-base sm:text-lg leading-tight">
-                {config.title}
-              </h1>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="font-display font-bold text-base sm:text-lg leading-tight">
+                  {config.title}
+                </h1>
+                <span
+                  className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                    isMonitoringTheme
+                      ? 'bg-adminNavy-50 text-adminNavy border border-adminNavy-100'
+                      : 'bg-forest-50 text-forest border border-forest-100'
+                  }`}
+                >
+                  Authorized: {formatRoleLabel(user?.role)}
+                </span>
+              </div>
               {user?.isDemo && (
-                <span className="text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded">
+                <span className="text-[11px] font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded mt-0.5 inline-block">
                   Demo Environment Account
                 </span>
               )}
@@ -252,7 +263,7 @@ export default function DashboardLayout() {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full">
           <Outlet />
         </main>
       </div>

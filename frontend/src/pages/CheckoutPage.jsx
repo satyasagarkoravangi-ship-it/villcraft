@@ -112,14 +112,14 @@ export default function CheckoutPage() {
 
   if (cartItems.length === 0) {
     return (
-      <div className="max-w-3xl mx-auto p-12 text-center text-stone-600">
+      <div className="w-full p-12 text-center text-stone-600">
         Your cart is empty. Add handicrafts before checking out.
       </div>
     );
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10">
       <h1 className="font-display text-3xl font-bold text-forest mb-6">Checkout</h1>
 
       {error && (

@@ -48,7 +48,7 @@ export default function ExploreHandicraftsPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10">
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 bg-forest text-white px-4 py-2.5 rounded-xl shadow-lg text-sm">
           {toast}

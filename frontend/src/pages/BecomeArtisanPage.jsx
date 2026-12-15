@@ -88,7 +88,7 @@ export default function BecomeArtisanPage() {
   };
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10">
       <div className="mb-8 text-center">
         <h1 className="font-display text-3xl font-bold text-forest">
           Artisan Registration Portal

@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { BadgeCheck, Check, RotateCcw, X } from 'lucide-react';
-import api, { resolveMediaUrl } from '../../services/api';
+import api from '../../services/api';
 import StatusBadge from '../../components/StatusBadge';
+import { DEFAULT_ARTISAN_AVATAR, getArtisanAvatar } from '../../utils/craftMedia';
 
 export default function ArtisanVerificationPage() {
   const [artisans, setArtisans] = useState([]);
@@ -62,8 +63,11 @@ export default function ArtisanVerificationPage() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <img
-                  src={resolveMediaUrl(art.profilePhotoUrl || '/uploads/demo/artisan-avatar.svg')}
+                  src={getArtisanAvatar(art)}
                   alt={art.fullName}
+                  onError={(e) => {
+                    if (e.currentTarget.src !== DEFAULT_ARTISAN_AVATAR) e.currentTarget.src = DEFAULT_ARTISAN_AVATAR;
+                  }}
                   className="w-14 h-14 rounded-full object-cover border border-slate-200"
                 />
                 <div>

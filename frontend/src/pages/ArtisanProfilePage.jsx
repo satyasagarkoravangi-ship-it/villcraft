@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Award, BadgeCheck, MapPin, Users } from 'lucide-react';
-import api, { resolveMediaUrl } from '../services/api';
+import api from '../services/api';
 import ProductCard from '../components/ProductCard';
 import StatusBadge from '../components/StatusBadge';
+import {
+  DEFAULT_ARTISAN_AVATAR,
+  DEFAULT_WORKSHOP_IMAGE,
+  getArtisanAvatar,
+  getWorkshopImage,
+} from '../utils/craftMedia';
 
 export default function ArtisanProfilePage() {
   const { id } = useParams();
@@ -18,16 +24,21 @@ export default function ArtisanProfilePage() {
   }, [id]);
 
   if (!artisan) {
-    return <div className="max-w-6xl mx-auto p-10 text-center text-stone-500">Loading artisan profile...</div>;
+    return <div className="w-full p-10 text-center text-stone-500">Loading artisan profile...</div>;
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10 space-y-10">
       <div className="bg-white rounded-3xl border border-beige p-6 sm:p-8 shadow-sm grid md:grid-cols-12 gap-6 items-center">
         <div className="md:col-span-3 flex justify-center">
           <img
-            src={resolveMediaUrl(artisan.profilePhotoUrl || '/uploads/demo/artisan-avatar.svg')}
+            src={getArtisanAvatar(artisan)}
             alt={artisan.fullName}
+            onError={(e) => {
+              if (e.currentTarget.src !== DEFAULT_ARTISAN_AVATAR) {
+                e.currentTarget.src = DEFAULT_ARTISAN_AVATAR;
+              }
+            }}
             className="w-40 h-40 rounded-full object-cover border-4 border-gold shadow-md"
           />
         </div>
@@ -72,8 +83,14 @@ export default function ArtisanProfilePage() {
             {artisan.documents.workshopPhotoUrls.map((url, idx) => (
               <img
                 key={idx}
-                src={resolveMediaUrl(url)}
+                src={getWorkshopImage(url)}
                 alt="Workshop"
+                loading="lazy"
+                onError={(e) => {
+                  if (e.currentTarget.src !== DEFAULT_WORKSHOP_IMAGE) {
+                    e.currentTarget.src = DEFAULT_WORKSHOP_IMAGE;
+                  }
+                }}
                 className="w-full h-52 object-cover rounded-2xl border border-beige bg-white"
               />
             ))}

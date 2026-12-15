@@ -2,14 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { resolveMediaUrl } from '../services/api';
 import { formatCurrency } from '../utils/formatters';
+import { DEFAULT_CRAFT_IMAGE, getProductImage } from '../utils/craftMedia';
 
 export default function CartPage() {
   const { cartItems, cartSubtotal, updateQuantity, removeFromCart } = useCart();
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-10 space-y-6">
       <h1 className="font-display text-3xl font-bold text-forest">Shopping Cart</h1>
 
       {cartItems.length === 0 ? (
@@ -29,8 +29,13 @@ export default function CartPage() {
             {cartItems.map((item) => (
               <div key={item.product._id} className="p-4 flex items-center gap-4">
                 <img
-                  src={resolveMediaUrl(item.product.images?.[0])}
+                  src={getProductImage(item.product)}
                   alt={item.product.name}
+                  onError={(e) => {
+                    if (e.currentTarget.src !== DEFAULT_CRAFT_IMAGE) {
+                      e.currentTarget.src = DEFAULT_CRAFT_IMAGE;
+                    }
+                  }}
                   className="w-20 h-20 rounded-xl object-cover bg-beige/40"
                 />
                 <div className="flex-1 min-w-0">

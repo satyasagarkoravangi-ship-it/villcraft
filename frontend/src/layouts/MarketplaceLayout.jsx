@@ -34,7 +34,7 @@ export default function MarketplaceLayout() {
 
   const handleLogout = () => {
     logout();
-    navigate('/');
+    navigate('/login');
   };
 
   return (
@@ -48,7 +48,7 @@ export default function MarketplaceLayout() {
 
       {/* Main Header */}
       <header className="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-beige shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-2.5 flex items-center justify-between gap-4">
+        <div className="w-full px-4 sm:px-6 lg:px-10 h-18 py-2.5 flex items-center justify-between gap-4">
           <Link to="/" className="shrink-0">
             <VillCraftLogo variant="compact" />
           </Link>
@@ -193,7 +193,7 @@ export default function MarketplaceLayout() {
 
       {/* Footer */}
       <footer className="bg-forest-700 text-cream border-t-4 border-gold">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2 space-y-4">
             <VillCraftLogo variant="footer" />
             <p className="text-sm text-beige/90 max-w-md leading-relaxed">

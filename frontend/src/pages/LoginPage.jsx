@@ -5,12 +5,12 @@ import { useAuth, ROLE_DASHBOARD_MAP } from '../context/AuthContext';
 import { VillCraftLogo } from '../components/VillCraftBrand';
 
 const DEMO_ACCOUNTS = [
-  { role: 'Super Admin', email: 'admin@villcraft.demo' },
-  { role: 'Deputy Director (Vizag)', email: 'dd.vizag@villcraft.demo' },
-  { role: 'Assistant Director (Vizag)', email: 'ad.vizag@villcraft.demo' },
-  { role: 'Field Monitoring Officer', email: 'fmo.etikoppaka@villcraft.demo' },
-  { role: 'Artisan / Seller', email: 'artisan.etikoppaka@villcraft.demo' },
-  { role: 'Customer', email: 'customer@villcraft.demo' },
+  { role: 'Super Admin', portal: 'Platform Command Center', email: 'admin@villcraft.demo' },
+  { role: 'Deputy Director (Vizag)', portal: 'District Monitoring Portal', email: 'dd.vizag@villcraft.demo' },
+  { role: 'Assistant Director (Vizag)', portal: 'Mandal Monitoring Hub', email: 'ad.vizag@villcraft.demo' },
+  { role: 'Field Monitoring Officer', portal: 'Village Field Schedule', email: 'fmo.etikoppaka@villcraft.demo' },
+  { role: 'Artisan / Seller', portal: 'Artisan Seller Studio', email: 'artisan.etikoppaka@villcraft.demo' },
+  { role: 'Customer', portal: 'Customer Marketplace Portal', email: 'customer@villcraft.demo' },
 ];
 
 export default function LoginPage() {
@@ -36,8 +36,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-[80vh] craft-pattern-bg flex items-center justify-center p-4 py-12">
-      <div className="max-w-4xl w-full grid md:grid-cols-12 gap-6 items-start">
+    <div className="min-h-screen craft-pattern-bg flex items-center justify-center px-4 sm:px-8 lg:px-12 py-10">
+      <div className="w-full max-w-6xl grid md:grid-cols-12 gap-8 items-center">
         <form
           onSubmit={handleSubmit}
           className="md:col-span-7 bg-white rounded-3xl border border-beige shadow-md p-6 sm:p-8 space-y-5"
@@ -130,8 +130,9 @@ export default function LoginPage() {
                 }}
                 className="w-full text-left px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 transition text-xs flex items-center justify-between"
               >
-                <span className="font-semibold text-white">{acc.role}</span>
-                <span className="text-slate-300 text-[11px] truncate ml-2">{acc.email}</span>
+                <span className="font-semibold text-white block">{acc.role}</span>
+                <span className="text-[11px] text-gold-400 block">{acc.portal}</span>
+                <span className="text-slate-300 text-[11px] truncate block">{acc.email}</span>
               </button>
             ))}
           </div>

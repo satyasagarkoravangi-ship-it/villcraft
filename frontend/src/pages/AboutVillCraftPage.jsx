@@ -3,7 +3,7 @@ import { VillCraftLogo, MonitoringEmblem } from '../components/VillCraftBrand';
 
 export default function AboutVillCraftPage() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <div className="w-full px-4 sm:px-6 lg:px-10 py-12 space-y-10">
       <div className="text-center space-y-3">
         <h1 className="font-display text-4xl font-bold text-forest">About VILLCRAFT</h1>
         <p className="text-base text-stone-600 max-w-2xl mx-auto">

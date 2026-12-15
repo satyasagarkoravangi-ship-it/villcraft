@@ -1,8 +1,9 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { AuthProvider } from './context/AuthContext';
+import { AuthProvider, useAuth, ROLE_DASHBOARD_MAP } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import ProtectedRoute from './routes/ProtectedRoute';
+import { VillCraftLoadingScreen } from './components/VillCraftBrand';
 
 import MarketplaceLayout from './layouts/MarketplaceLayout';
 import DashboardLayout from './layouts/DashboardLayout';
@@ -47,65 +48,78 @@ import DistrictAnalyticsPage from './dashboards/monitoring/DistrictAnalyticsPage
 
 const OFFICER_AND_ADMIN = ['super_admin', 'deputy_director', 'assistant_director', 'field_officer'];
 
+function PublicAuthOnly({ children }) {
+  const { user, loading } = useAuth();
+  if (loading) return <VillCraftLoadingScreen />;
+  if (user) return <Navigate to={ROLE_DASHBOARD_MAP[user.role] || '/'} replace />;
+  return children;
+}
+
+function RoleDashboardRedirect() {
+  const { user } = useAuth();
+  return <Navigate to={ROLE_DASHBOARD_MAP[user?.role] || '/login'} replace />;
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <CartProvider>
         <BrowserRouter>
           <Routes>
-            {/* Public Marketplace Layout */}
-            <Route element={<MarketplaceLayout />}>
+            {/* Public Authentication Gate Routes */}
+            <Route
+              path="/login"
+              element={
+                <PublicAuthOnly>
+                  <LoginPage />
+                </PublicAuthOnly>
+              }
+            />
+            <Route
+              path="/register"
+              element={
+                <PublicAuthOnly>
+                  <RegisterPage />
+                </PublicAuthOnly>
+              }
+            />
+            <Route path="/become-artisan" element={<BecomeArtisanPage />} />
+
+            {/* Authenticated Marketplace Layout (login required for all website pages) */}
+            <Route
+              element={
+                <ProtectedRoute>
+                  <MarketplaceLayout />
+                </ProtectedRoute>
+              }
+            >
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutVillCraftPage />} />
               <Route path="/explore" element={<ExploreHandicraftsPage />} />
               <Route path="/products/:id" element={<ProductDetailsPage />} />
               <Route path="/artisans" element={<ArtisanDirectoryPage />} />
               <Route path="/artisans/:id" element={<ArtisanProfilePage />} />
-              <Route path="/become-artisan" element={<BecomeArtisanPage />} />
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/register" element={<RegisterPage />} />
-
-              <Route
-                path="/cart"
-                element={
-                  <ProtectedRoute>
-                    <CartPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/wishlist"
-                element={
-                  <ProtectedRoute>
-                    <WishlistPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/checkout"
-                element={
-                  <ProtectedRoute>
-                    <CheckoutPage />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/cart" element={<CartPage />} />
+              <Route path="/wishlist" element={<WishlistPage />} />
+              <Route path="/checkout" element={<CheckoutPage />} />
             </Route>
 
-            {/* Customer Portal */}
+            {/* Authorized Customer Portal */}
             <Route
               path="/customer"
               element={
-                <ProtectedRoute allowedRoles={['customer', 'super_admin']}>
+                <ProtectedRoute allowedRoles={['customer']}>
                   <DashboardLayout />
                 </ProtectedRoute>
               }
             >
+              <Route index element={<Navigate to="/customer/dashboard" replace />} />
               <Route path="dashboard" element={<CustomerDashboardPage />} />
               <Route path="orders" element={<OrderHistoryPage />} />
             </Route>
 
-            {/* Artisan & Officer/Admin Dashboards */}
+            {/* Authorized Role Dashboards */}
             <Route
               path="/dashboard"
               element={
@@ -114,6 +128,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             >
+              <Route index element={<RoleDashboardRedirect />} />
               {/* Artisan Seller Routes */}
               <Route
                 path="artisan"
@@ -186,7 +201,7 @@ export default function App() {
               <Route
                 path="deputy-director"
                 element={
-                  <ProtectedRoute allowedRoles={['deputy_director', 'super_admin']}>
+                  <ProtectedRoute allowedRoles={['deputy_director']}>
                     <DeputyDirectorDashboard />
                   </ProtectedRoute>
                 }
@@ -194,7 +209,7 @@ export default function App() {
               <Route
                 path="assistant-director"
                 element={
-                  <ProtectedRoute allowedRoles={['assistant_director', 'super_admin']}>
+                  <ProtectedRoute allowedRoles={['assistant_director']}>
                     <AssistantDirectorDashboard />
                   </ProtectedRoute>
                 }
@@ -202,7 +217,7 @@ export default function App() {
               <Route
                 path="field-officer"
                 element={
-                  <ProtectedRoute allowedRoles={['field_officer', 'super_admin']}>
+                  <ProtectedRoute allowedRoles={['field_officer']}>
                     <FieldOfficerDashboard />
                   </ProtectedRoute>
                 }

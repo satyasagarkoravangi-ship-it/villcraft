@@ -43,6 +43,7 @@ app.use(
           'https://*.tile.openstreetmap.org',
           'https://res.cloudinary.com',
           'https://unpkg.com',
+          'https://images.unsplash.com',
         ],
         connectSrc: ["'self'", 'https://api.razorpay.com', 'https://lumberjack.razorpay.com'],
         frameSrc: ["'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com'],

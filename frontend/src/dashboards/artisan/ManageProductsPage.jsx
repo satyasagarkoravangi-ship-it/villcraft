@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PlusCircle, Trash2 } from 'lucide-react';
-import api, { resolveMediaUrl } from '../../services/api';
+import api from '../../services/api';
+import { DEFAULT_CRAFT_IMAGE, getProductImage } from '../../utils/craftMedia';
 import { formatCurrency } from '../../utils/formatters';
 
 export default function ManageProductsPage() {
@@ -61,8 +62,11 @@ export default function ManageProductsPage() {
               <tr key={p._id}>
                 <td className="p-4 flex items-center gap-3">
                   <img
-                    src={resolveMediaUrl(p.images?.[0])}
+                    src={getProductImage(p)}
                     alt={p.name}
+                    onError={(e) => {
+                      if (e.currentTarget.src !== DEFAULT_CRAFT_IMAGE) e.currentTarget.src = DEFAULT_CRAFT_IMAGE;
+                    }}
                     className="w-11 h-11 rounded-lg object-cover bg-beige/40"
                   />
                   <span className="font-semibold text-stone-900">{p.name}</span>

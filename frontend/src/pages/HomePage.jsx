@@ -10,9 +10,15 @@ import {
   Sparkles,
   FileChartColumn,
 } from 'lucide-react';
-import api, { resolveMediaUrl } from '../services/api';
+import api from '../services/api';
 import { VillCraftLogo, MonitoringEmblem } from '../components/VillCraftBrand';
 import ProductCard from '../components/ProductCard';
+import {
+  DEFAULT_ARTISAN_AVATAR,
+  DEFAULT_CRAFT_IMAGE,
+  getArtisanAvatar,
+  getCategoryImage,
+} from '../utils/craftMedia';
 
 export default function HomePage() {
   const [products, setProducts] = useState([]);
@@ -49,7 +55,7 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="craft-pattern-bg border-b border-beige">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
+        <div className="w-full px-4 sm:px-6 lg:px-10 py-14 lg:py-20 grid lg:grid-cols-12 gap-10 items-center">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -135,7 +141,7 @@ export default function HomePage() {
       </section>
 
       {/* Craft Categories Strip */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <section className="w-full px-4 sm:px-6 lg:px-10 py-12">
         <div className="flex items-end justify-between mb-6">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-forest">
@@ -150,14 +156,31 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
           {categories.slice(0, 12).map((cat) => (
             <Link
               key={cat._id}
               to={`/explore?category=${encodeURIComponent(cat.name)}`}
-              className="p-3.5 rounded-xl bg-white border border-beige hover:border-terracotta hover:shadow-sm transition text-center"
+              className="group rounded-2xl bg-white border border-beige hover:border-terracotta hover:shadow-md transition overflow-hidden flex flex-col"
             >
-              <div className="text-xs font-semibold text-stone-800">{cat.name}</div>
+              <div className="aspect-[16/10] w-full overflow-hidden bg-beige/50">
+                <img
+                  src={getCategoryImage(cat.name)}
+                  alt={cat.name}
+                  loading="lazy"
+                  onError={(e) => {
+                    if (e.currentTarget.src !== DEFAULT_CRAFT_IMAGE) {
+                      e.currentTarget.src = DEFAULT_CRAFT_IMAGE;
+                    }
+                  }}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-3 text-center">
+                <div className="text-xs font-semibold text-stone-800 group-hover:text-terracotta transition">
+                  {cat.name}
+                </div>
+              </div>
             </Link>
           ))}
         </div>
@@ -165,7 +188,7 @@ export default function HomePage() {
 
       {/* Featured Handicrafts */}
       <section className="bg-beige/40 border-y border-beige py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10">
           <div className="flex items-end justify-between mb-7">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-forest">
@@ -189,7 +212,7 @@ export default function HomePage() {
       </section>
 
       {/* Verified Artisans Spotlight */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <section className="w-full px-4 sm:px-6 lg:px-10 py-14">
         <div className="flex items-end justify-between mb-7">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-forest">
@@ -209,12 +232,30 @@ export default function HomePage() {
             <Link
               key={art._id}
               to={`/artisans/${art._id}`}
-              className="bg-white rounded-2xl border border-beige p-5 hover:shadow-md transition flex flex-col gap-3"
+              className="bg-white rounded-2xl border border-beige hover:shadow-md transition overflow-hidden flex flex-col"
             >
+              <div className="h-28 overflow-hidden bg-beige/50">
+                <img
+                  src={getCategoryImage(art.craftInfo?.categoryName)}
+                  alt={`${art.craftInfo?.categoryName || 'Traditional craft'} made by ${art.fullName}`}
+                  loading="lazy"
+                  onError={(e) => {
+                    if (e.currentTarget.src !== DEFAULT_CRAFT_IMAGE) e.currentTarget.src = DEFAULT_CRAFT_IMAGE;
+                  }}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-5 flex flex-col gap-3 flex-1">
               <div className="flex items-center gap-3">
                 <img
-                  src={resolveMediaUrl(art.profilePhotoUrl || '/uploads/demo/artisan-avatar.svg')}
+                  src={getArtisanAvatar(art)}
                   alt={art.fullName}
+                  loading="lazy"
+                  onError={(e) => {
+                    if (e.currentTarget.src !== DEFAULT_ARTISAN_AVATAR) {
+                      e.currentTarget.src = DEFAULT_ARTISAN_AVATAR;
+                    }
+                  }}
                   className="w-14 h-14 rounded-full object-cover border-2 border-gold"
                 />
                 <div className="min-w-0">
@@ -235,6 +276,7 @@ export default function HomePage() {
                 </span>
                 <span className="font-semibold text-forest">{art.craftInfo?.yearsOfExperience} yrs</span>
               </div>
+              </div>
             </Link>
           ))}
         </div>
@@ -242,7 +284,7 @@ export default function HomePage() {
 
       {/* Monitoring Workflow Summary */}
       <section className="bg-adminNavy text-white py-14">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+        <div className="w-full px-4 sm:px-6 lg:px-10 grid md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <ShieldCheck className="w-8 h-8 text-gold-400" />
             <h3 className="font-display text-xl font-bold">Verified Craft Onboarding</h3>
